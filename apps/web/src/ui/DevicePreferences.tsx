@@ -1,4 +1,4 @@
-import { Bell, BellOff, ChevronDown, History } from "lucide-preact";
+import { Bell, BellOff, History } from "lucide-preact";
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { loadMessages } from "../state/messages";
@@ -17,6 +17,7 @@ import {
 } from "../state/retention";
 import { showToast } from "../state/ui";
 import { ConfirmDialog } from "./ConfirmDialog";
+import { Select } from "./Select";
 import { Button, SettingRow, Spinner } from "./components";
 
 /**
@@ -106,6 +107,13 @@ function retentionLabel(days: number | null): string {
   return RETENTION_OPTIONS.find((option) => option.days === days)?.label ?? "Forever";
 }
 
+const retentionValue = (days: number | null): string => (days === null ? "" : String(days));
+
+const RETENTION_SELECT_OPTIONS = RETENTION_OPTIONS.map((option) => ({
+  value: retentionValue(option.days),
+  label: option.label,
+}));
+
 function HistoryRow(): JSX.Element {
   const [pending, setPending] = useState<number | null | undefined>(undefined);
   const [busy, setBusy] = useState(false);
@@ -159,22 +167,13 @@ function HistoryRow(): JSX.Element {
         }
         tone="ok"
         action={
-          <label class="relative flex items-center">
-            <span class="sr-only">Keep history on this device for</span>
-            <select
-              class="h-[34px] w-full appearance-none rounded-[10px] border border-line bg-surface-2 pl-3 pr-8 text-note font-medium text-ink transition hover:bg-surface-3 disabled:opacity-60"
-              value={days === null ? "" : String(days)}
-              disabled={busy}
-              onChange={(event) => choose((event.currentTarget as HTMLSelectElement).value)}
-            >
-              {RETENTION_OPTIONS.map((option) => (
-                <option key={option.label} value={option.days === null ? "" : String(option.days)}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-            <ChevronDown class="pointer-events-none absolute right-2.5 size-4 text-muted" />
-          </label>
+          <Select
+            label="Keep history on this device for"
+            value={retentionValue(days)}
+            options={RETENTION_SELECT_OPTIONS}
+            disabled={busy}
+            onChange={choose}
+          />
         }
       />
 

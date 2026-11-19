@@ -101,14 +101,17 @@ test("confirms vault deletion, history retention, lock removal and leaving a spa
   await expect(page.getByText("The trash is empty")).toBeVisible();
 
   await page.getByRole("link", { name: "Devices", exact: true }).click();
-  const retention = page.getByLabel("Keep history on this device for");
-  await retention.selectOption("30");
+  const retention = page.getByRole("button", { name: /^Keep history on this device for/ });
+  const keep = (label: string) => page.getByRole("menuitemradio", { name: label }).click();
+  await retention.click();
+  await keep("1 month");
   const history = page.getByRole("dialog", { name: "Delete older history?" });
   await history.getByRole("button", { name: "Cancel" }).click();
-  await expect(retention).toHaveValue("");
-  await retention.selectOption("30");
+  await expect(retention).toHaveText("Forever");
+  await retention.click();
+  await keep("1 month");
   await history.getByRole("button", { name: "Delete older history", exact: true }).click();
-  await expect(retention).toHaveValue("30");
+  await expect(retention).toHaveText("1 month");
 
   await page.getByRole("button", { name: "Set a lock" }).click();
   await page.getByLabel("Passphrase or PIN").fill("test-passphrase");
