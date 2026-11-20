@@ -18,6 +18,10 @@ jobs:
           node-version: 20
           cache: pnpm
 
+      - run: npm config set "//npm.pkg.github.com/:_authToken=$PROMO_FUNNEL_TOKEN"
+        shell: bash
+        env:
+          PROMO_FUNNEL_TOKEN: ${{ secrets.PROMO_FUNNEL_TOKEN }}
       - run: pnpm install --frozen-lockfile
 
       - name: Lint

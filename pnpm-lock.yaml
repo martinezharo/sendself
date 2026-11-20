@@ -74,8 +74,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@martinezharo/promo-funnel':
-        specifier: https://github.com/martinezharo/promo-funnel/archive/refs/tags/v1.0.1.tar.gz
-        version: https://github.com/martinezharo/promo-funnel/archive/refs/tags/v1.0.1.tar.gz
+        specifier: 1.0.2
+        version: 1.0.2
       '@preact/signals':
         specifier: ^2.11.3
         version: 2.11.3(preact@10.29.8)
@@ -153,8 +153,8 @@ importers:
   apps/worker:
     dependencies:
       '@martinezharo/promo-funnel':
-        specifier: https://github.com/martinezharo/promo-funnel/archive/refs/tags/v1.0.1.tar.gz
-        version: https://github.com/martinezharo/promo-funnel/archive/refs/tags/v1.0.1.tar.gz
+        specifier: 1.0.2
+        version: 1.0.2
       '@sendself/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -191,8 +191,8 @@ importers:
   packages/shared:
     dependencies:
       '@martinezharo/promo-funnel':
-        specifier: https://github.com/martinezharo/promo-funnel/archive/refs/tags/v1.0.1.tar.gz
-        version: https://github.com/martinezharo/promo-funnel/archive/refs/tags/v1.0.1.tar.gz
+        specifier: 1.0.2
+        version: 1.0.2
 
 packages:
 
@@ -1543,9 +1543,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.9':
     resolution: {integrity: sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ==}
 
-  '@martinezharo/promo-funnel@https://github.com/martinezharo/promo-funnel/archive/refs/tags/v1.0.1.tar.gz':
-    resolution: {tarball: https://github.com/martinezharo/promo-funnel/archive/refs/tags/v1.0.1.tar.gz}
-    version: 1.0.1
+  '@martinezharo/promo-funnel@1.0.2':
+    resolution: {integrity: sha512-7CDVrLSN+5mC1cQNjqrhjp99kgT37eM30wQKKbTAVw3OOZw8fagW5Bsmzm0qdB1Z3Qvw9ynDudGtz0ooqbkrvQ==, tarball: https://npm.pkg.github.com/download/@martinezharo/promo-funnel/1.0.2/f721cfc3f5fbccf473fc1ca0b40862618fed1f24}
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     resolution: {integrity: sha512-oTXEIha4SsuXdTA4Iyskj0kpdx2yVXdhd75c2v3xGrHFfVMsbhTPZU/nMPL4sWKo4pBHm3aucLaqGlF696dTyQ==}
@@ -4639,7 +4638,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@martinezharo/promo-funnel@https://github.com/martinezharo/promo-funnel/archive/refs/tags/v1.0.1.tar.gz': {}
+  '@martinezharo/promo-funnel@1.0.2': {}
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true
