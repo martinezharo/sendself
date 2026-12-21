@@ -81,7 +81,7 @@ export function DocPage({
         )}
 
         <div class="px-6 py-16 max-md:px-4 md:py-24">
-          <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-16">
+          <div class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-16">
             <nav aria-label="On this page" class="max-lg:hidden">
               <div class="sticky top-24">
                 <div class="font-mono text-meta font-medium uppercase tracking-[0.14em] text-muted">

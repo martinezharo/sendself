@@ -182,7 +182,7 @@ export function Landing({ prerendered = false }: { prerendered?: boolean }): JSX
 function Hero(): JSX.Element {
   return (
     <section id="top" class="relative scroll-mt-20">
-      <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 max-md:px-4 max-md:py-10 md:grid-cols-[1.05fr_0.95fr] md:py-24">
+      <div class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-6 py-16 max-md:px-4 max-md:py-10 md:grid-cols-[1.05fr_0.95fr] md:py-24">
         <div class="max-md:text-center">
           <span class="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1.5 font-mono text-meta font-medium uppercase tracking-[0.16em] text-accent [&_svg]:size-3.5">
             <ShieldCheck />
@@ -338,7 +338,7 @@ function Agents(): JSX.Element {
               <ArrowRight />
             </a>
           </div>
-          <div class="grid gap-3 md:grid-cols-2">
+          <div class="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
             <div class={panel}>
               <div class={label}>Link a machine, once</div>
               <CommandLine class="mt-4" command={CLI_LINK_PLACEHOLDER} />
